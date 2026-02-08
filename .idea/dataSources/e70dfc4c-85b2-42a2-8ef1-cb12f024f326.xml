@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dataSource name="postgresql_connection001">
-  <database-model serializer="dbm" dbms="POSTGRES" family-id="POSTGRES" format-version="4.52">
+  <database-model serializer="dbm" dbms="POSTGRES" family-id="POSTGRES" format-version="4.54">
     <root id="1">
       <DateStyle>mdy</DateStyle>
       <IntrospectionStateNumber>4393</IntrospectionStateNumber>
@@ -4274,18 +4274,17 @@ false Zulu
     <schema id="274" parent="13" name="public">
       <Comment>standard public schema</Comment>
       <Current>1</Current>
-      <IntrospectionStateNumber>4393</IntrospectionStateNumber>
       <LastIntrospectionLocalTimestamp>2026-02-06.02:19:52</LastIntrospectionLocalTimestamp>
       <ObjectId>2200</ObjectId>
       <StateNumber>524</StateNumber>
       <OwnerName>pg_database_owner</OwnerName>
     </schema>
     <sequence id="275" parent="274" name="students_id_seq">
-      <DasType>integer|0s</DasType>
       <ObjectId>272141</ObjectId>
       <SequenceIdentity>1</SequenceIdentity>
       <StartValue>1</StartValue>
       <StateNumber>4370</StateNumber>
+      <StoredType>integer|0s</StoredType>
       <OwnerName>postgres</OwnerName>
     </sequence>
     <table id="276" parent="274" name="students">
@@ -4295,55 +4294,55 @@ false Zulu
       <OwnerName>postgres</OwnerName>
     </table>
     <column id="277" parent="276" name="id">
-      <DasType>integer|0s</DasType>
       <IdentityKind>by-default</IdentityKind>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StateNumber>4370</StateNumber>
+      <StoredType>integer|0s</StoredType>
       <SequenceId>272141</SequenceId>
       <TypeId>23</TypeId>
     </column>
     <column id="278" parent="276" name="uuid">
-      <DasType>varchar|0s</DasType>
       <NotNull>1</NotNull>
       <Position>2</Position>
       <StateNumber>4370</StateNumber>
+      <StoredType>varchar|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
     <column id="279" parent="276" name="user_name">
-      <DasType>varchar|0s</DasType>
       <Position>3</Position>
       <StateNumber>4370</StateNumber>
+      <StoredType>varchar|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
     <column id="280" parent="276" name="email">
-      <DasType>varchar|0s</DasType>
       <Position>4</Position>
       <StateNumber>4370</StateNumber>
+      <StoredType>varchar|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
     <column id="281" parent="276" name="password">
-      <DasType>varchar|0s</DasType>
       <Position>5</Position>
       <StateNumber>4370</StateNumber>
+      <StoredType>varchar|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
     <column id="282" parent="276" name="card_id">
-      <DasType>varchar|0s</DasType>
       <Position>6</Position>
       <StateNumber>4392</StateNumber>
+      <StoredType>varchar|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
     <column id="283" parent="276" name="profile">
-      <DasType>varchar|0s</DasType>
       <Position>7</Position>
       <StateNumber>4381</StateNumber>
+      <StoredType>varchar|0s</StoredType>
       <TypeId>1043</TypeId>
     </column>
     <column id="284" parent="276" name="birth_of_date">
-      <DasType>date|0s</DasType>
       <Position>8</Position>
       <StateNumber>4388</StateNumber>
+      <StoredType>date|0s</StoredType>
       <TypeId>1082</TypeId>
     </column>
     <index id="285" parent="276" name="students_pk">

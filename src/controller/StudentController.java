@@ -2,6 +2,7 @@ package controller;
 
 import model.dto.StudentCreateDto;
 import model.dto.StudentResponseDto;
+import model.dto.StudentUpdateDto;
 import model.service.StudentService;
 import model.service.StudentServiceImpl;
 
@@ -23,5 +24,8 @@ public class StudentController {
     }
     public String deleteByUuid(String uuid){
         return studentService.deleteStudentByUuid(uuid);
+    }
+    public StudentResponseDto updateByUuid(String uuid, StudentUpdateDto dto) {
+        return studentService.updateStudentByUuid(uuid, dto);
     }
 }

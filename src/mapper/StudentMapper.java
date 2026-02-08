@@ -2,6 +2,7 @@ package mapper;
 
 import model.dto.StudentCreateDto;
 import model.dto.StudentResponseDto;
+import model.dto.StudentUpdateDto;
 import model.entities.Student;
 
 import java.util.Random;
@@ -12,7 +13,6 @@ public class StudentMapper {
             StudentCreateDto studentCreateDto
     ){
         Student student = new Student();
-        student.setId(new Random().nextInt(999999999));
         student.setUuid(UUID.randomUUID().toString());
         student.setUserName(studentCreateDto.userName());
         student.setEmail(studentCreateDto.email());
@@ -24,7 +24,8 @@ public class StudentMapper {
     public StudentResponseDto mapFromStudentToStudentResponseDto(
             Student student
     ){
-        StudentResponseDto studentResponseDto = new StudentResponseDto(
+        return new StudentResponseDto(
+                student.getId(),
                 student.getUuid(),
                 student.getUserName(),
                 student.getEmail(),
@@ -32,6 +33,14 @@ public class StudentMapper {
                 student.getCardId(),
                 student.getBirthOfDate()
         );
-        return studentResponseDto;
+    }
+
+    public static void applyUpdate(StudentUpdateDto update, Student target) {
+        target.setUserName(update.userName());
+        target.setEmail(update.email());
+        target.setPassword(update.password());
+        target.setProfile(update.profile());
+        target.setCardId(update.cardId());
+        target.setBirthOfDate(update.birdOfDate());
     }
 }

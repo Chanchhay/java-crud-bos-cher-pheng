@@ -8,6 +8,7 @@ import model.entities.Student;
 import model.repository.StudentRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public class StudentServiceImpl
         implements StudentService{
@@ -28,38 +29,42 @@ public class StudentServiceImpl
 
     @Override
     public String deleteStudentByUuid(String uuid) {
-        Student student = studentRepository
-                .findAll().stream()
-                .filter(s->s.getUuid().equals(uuid))
-                .findFirst().get();
-        return String.valueOf(studentRepository.delete(student));
+        int deleted = studentRepository.deleteByUuid(uuid);
+        return deleted > 0 ? "1" : "0";
     }
 
     @Override
-    public StudentResponseDto updateStudentByUuid(String uuid,
-                                                  StudentUpdateDto studentUpdateDto) {
-        Student student = studentRepository
-                .findAll().stream()
-                .filter(s->s.getUuid().equals(uuid))
-                .findFirst().get();
-        student.setProfile(studentUpdateDto.profile());
-        student.setUserName(studentUpdateDto.userName());
-        student.setEmail(studentUpdateDto.email());
-        student.setBirthOfDate(studentUpdateDto.birdOfDate());
-        studentRepository.update(student);
-        return null;
+    public StudentResponseDto updateStudentByUuid(String uuid, StudentUpdateDto dto) {
+
+        Optional<Student> opt = studentRepository.findByUuid(uuid);
+        if (opt.isEmpty()) return null;
+
+        Student student = opt.get();
+
+        // apply updates (blank logic already handled in UI)
+        student.setUserName(dto.userName());
+        student.setEmail(dto.email());
+
+        if (dto.password() != null) {
+            student.setPassword(dto.password()); // keep old if null
+        }
+
+        student.setProfile(dto.profile());
+        student.setCardId(dto.cardId());
+        student.setBirthOfDate(dto.birdOfDate());
+
+        int updated = studentRepository.updateByUuid(student);
+        if (updated == 0) return null;
+
+        // return UPDATED student
+        return studentMapper.mapFromStudentToStudentResponseDto(student);
     }
+
     @Override
     public StudentResponseDto searchByUuid(String uuid) {
-        Student student = studentRepository
-                .findAll().stream()
-                .filter(s->s.getUuid().equals(uuid))
-                .findFirst().get();
-        return studentMapper.mapFromStudentToStudentResponseDto(
-                studentRepository.findById(
-                        student.getId()
-                )
-        );
+        return studentRepository.findByUuid(uuid)
+                .map(studentMapper::mapFromStudentToStudentResponseDto)
+                .orElse(null);
     }
     @Override
     public List<StudentResponseDto> searchStudentByName(String name) {
